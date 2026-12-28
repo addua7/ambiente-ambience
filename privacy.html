@@ -34,14 +34,14 @@
 
 <h2>Where the data is stored and who receives it</h2>
 <ul>
-<li>The channel details, video IDs, statistics and search terms are stored in a private Google Sheet in the owner's Google account. The tokens are stored in the private settings of the Google Apps Script project linked to that sheet.</li>
+<li>The channel details, video IDs and statistics are stored in a private Google Sheet in the owner's Google account. The search terms and the tokens are stored in the private storage of the Google Apps Script project linked to that sheet.</li>
 <li>The app sends video topics together with their view counts and average watch time to Google's Gemini API, which suggests new topics. It also sends the most common search terms, so that Gemini can write titles that are easier to find. The access tokens are not sent to Gemini.</li>
 <li>Videos are rendered on Google Cloud. The rendering service receives a one-time upload address for each video, not the access tokens.</li>
 <li>The data is not shared with anyone else.</li>
 </ul>
 
 <h2>How long the data is kept</h2>
-<p>The app refreshes the video statistics and search terms every day and overwrites the previous values. The owner deletes statistics and search terms that can no longer be refreshed within 30 days. The tokens are kept only while the channel is connected.</p>
+<p>The app refreshes the video statistics and search terms every day and overwrites the previous values. If the search terms cannot be refreshed, the app deletes them. The owner deletes statistics that can no longer be refreshed within 30 days. The tokens are kept only while the channel is connected.</p>
 
 <h2>How to revoke access and delete data</h2>
 <p>Access can be revoked at any time in the <a href="https://myaccount.google.com/permissions">Google security settings</a>. The app can then no longer reach the YouTube account. The owner deletes the data stored from the YouTube API within 7 days of the access being revoked or of a deletion request.</p>
