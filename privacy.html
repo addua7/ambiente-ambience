@@ -19,27 +19,29 @@
 <ul>
 <li>The ID and name of the connected YouTube channel.</li>
 <li>The IDs, view counts and average watch time of the channel's videos. These are totals per video and do not identify viewers.</li>
+<li>The most common search terms that led viewers to the channel, taken from YouTube Analytics. They are combined over 90 days and do not identify viewers.</li>
 <li>The access tokens that Google issues when the owner connects the channel. The app never sees the Google password.</li>
 </ul>
 
 <h2>How the app uses the data</h2>
 <ul>
-<li>To upload videos and thumbnails to the connected channel.</li>
+<li>To upload videos and thumbnails to the connected channel, with titles and descriptions in several languages and a scheduled publishing time.</li>
 <li>To confirm that the correct channel is connected.</li>
 <li>To see which topics viewers like and to plan new ones.</li>
+<li>To write titles that are easier to find in search.</li>
 </ul>
 <p>The data is not used for advertising and is not sold.</p>
 
 <h2>Where the data is stored and who receives it</h2>
 <ul>
-<li>The channel details, video IDs and statistics are stored in a private Google Sheet in the owner's Google account. The tokens are stored in the private settings of the Google Apps Script project linked to that sheet.</li>
-<li>The app sends video topics together with their view counts and average watch time to Google's Gemini API, which suggests new topics. The access tokens are not sent to Gemini.</li>
+<li>The channel details, video IDs, statistics and search terms are stored in a private Google Sheet in the owner's Google account. The tokens are stored in the private settings of the Google Apps Script project linked to that sheet.</li>
+<li>The app sends video topics together with their view counts and average watch time to Google's Gemini API, which suggests new topics. It also sends the most common search terms, so that Gemini can write titles that are easier to find. The access tokens are not sent to Gemini.</li>
 <li>Videos are rendered on Google Cloud. The rendering service receives a one-time upload address for each video, not the access tokens.</li>
 <li>The data is not shared with anyone else.</li>
 </ul>
 
 <h2>How long the data is kept</h2>
-<p>The app refreshes the video statistics every day and overwrites the previous values. The owner deletes statistics that can no longer be refreshed within 30 days. The tokens are kept only while the channel is connected.</p>
+<p>The app refreshes the video statistics and search terms every day and overwrites the previous values. The owner deletes statistics and search terms that can no longer be refreshed within 30 days. The tokens are kept only while the channel is connected.</p>
 
 <h2>How to revoke access and delete data</h2>
 <p>Access can be revoked at any time in the <a href="https://myaccount.google.com/permissions">Google security settings</a>. The app can then no longer reach the YouTube account. The owner deletes the data stored from the YouTube API within 7 days of the access being revoked or of a deletion request.</p>
