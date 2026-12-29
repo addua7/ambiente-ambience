@@ -19,6 +19,7 @@
 <ul>
 <li>It creates ambient videos from a list of topics kept by the channel owner.</li>
 <li>It uploads the finished videos, with a thumbnail and with titles and descriptions in several languages, to the owner's YouTube channel at a scheduled time.</li>
+<li>It creates playlists on the channel and sorts the channel's own videos into them.</li>
 <li>It reads how the channel's own videos perform, and which search terms lead to them, to choose better topics and titles.</li>
 </ul>
 
@@ -26,10 +27,11 @@
 <p>Only the owner of the channel uses the app, with their own Google account. It has no public sign-up, and it is not offered to other people.</p>
 
 <h2>Why it asks for access to Google data</h2>
-<p>The owner signs in with Google and gives the app three permissions through the YouTube API Services:</p>
+<p>The owner signs in with Google and gives the app four permissions through the YouTube API Services:</p>
 <ul>
 <li><strong>Upload videos to YouTube</strong> (<code>youtube.upload</code>): to publish new videos and their thumbnails.</li>
 <li><strong>View the YouTube account</strong> (<code>youtube.readonly</code>): to check that the right channel is connected and to read the view counts of its videos.</li>
+<li><strong>Manage the YouTube account</strong> (<code>youtube</code>): to create public playlists, read the channel's own playlists and add the channel's own videos to them. The app does not use this permission to delete or change existing content.</li>
 <li><strong>View YouTube Analytics reports</strong> (<code>yt-analytics.readonly</code>): to read views and average watch time per video, and the most common search terms that led viewers to the channel.</li>
 </ul>
 <p>The <a href="privacy.html">privacy policy</a> describes how this data is used, stored and deleted.</p>
